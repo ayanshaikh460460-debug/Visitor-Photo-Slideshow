@@ -1,0 +1,11 @@
+# Local secrets/configuration
+.env
+.env.local
+
+# Runtime logs
+*.log
+
+# Visitor-uploaded content (keep the protection and placeholder files)
+/uploads/*
+!/uploads/.htaccess
+!/uploads/index.html

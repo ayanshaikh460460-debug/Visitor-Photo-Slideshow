@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/db.php';
-$total = (int) $pdo->query("SELECT COUNT(*) FROM photos WHERE status = 'approved'")->fetchColumn();
-$recent = $pdo->query("SELECT id, title, image_name FROM photos WHERE status = 'approved' ORDER BY created_at DESC LIMIT 3")->fetchAll();
+$total = (int) $pdo->query("SELECT COUNT(*) FROM photos WHERE status = 'approved' AND consent_given = 1")->fetchColumn();
+$recent = $pdo->query("SELECT id, title, image_name FROM photos WHERE status = 'approved' AND consent_given = 1 ORDER BY created_at DESC LIMIT 3")->fetchAll();
 $flash = get_flash();
 ?>
 <!DOCTYPE html>
@@ -9,12 +9,12 @@ $flash = get_flash();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Moments Wall | Visitor Photo Gallery</title>
+    <title>Visitor Photo Slideshow | Visitor Photo Gallery</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 <header class="site-header">
-    <a class="brand" href="index.php"><span class="brand-mark">M</span> Moments Wall</a>
+    <a class="brand" href="index.php"><span class="brand-mark">V</span> Visitor Photo Slideshow</a>
     <nav class="main-nav">
         <a class="active" href="index.php">Home</a>
         <a href="slideshow.php">Slideshow</a>
@@ -80,6 +80,6 @@ $flash = get_flash();
     </section>
 </main>
 
-<footer class="site-footer"><div class="container footer-inner"><a class="brand brand-footer" href="index.php"><span class="brand-mark">M</span> Moments Wall</a><p>Made for moments worth remembering.</p><span>© <?= date('Y') ?> Moments Wall</span></div></footer>
+<footer class="site-footer"><div class="container footer-inner"><a class="brand brand-footer" href="index.php"><span class="brand-mark">V</span> Visitor Photo Slideshow</a><p>Made for moments worth remembering.</p><span>© <?= date('Y') ?> Visitor Photo Slideshow</span></div></footer>
 </body>
 </html>

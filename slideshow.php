@@ -7,7 +7,7 @@ require_once __DIR__ . '/db.php';
 $photos = $pdo->query(
     "SELECT title, visitor_name, image_name, created_at
      FROM photos
-     WHERE status = 'approved'
+     WHERE status = 'approved' AND consent_given = 1
      ORDER BY created_at ASC, id ASC"
 )->fetchAll();
 

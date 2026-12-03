@@ -26,9 +26,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>First Admin Setup | Moments Wall</title><link rel="stylesheet" href="assets/css/style.css"></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>First Admin Setup | Visitor Photo Slideshow</title><link rel="stylesheet" href="assets/css/style.css"></head>
 <body class="login-body">
-<header class="site-header"><a class="brand" href="index.php"><span class="brand-mark">M</span> Moments Wall</a></header>
+<header class="site-header"><a class="brand" href="index.php"><span class="brand-mark">V</span> Visitor Photo Slideshow</a></header>
 <main class="login-page"><div class="login-card">
     <div class="login-symbol">M</div><p class="eyebrow">One-time setup</p><h1>Create admin account</h1><p class="muted">Create the first administrator account for this website.</p>
     <?php if ($errors): ?><div class="alert error"><ul><?php foreach ($errors as $error): ?><li><?= e($error) ?></li><?php endforeach; ?></ul></div><?php endif; ?>

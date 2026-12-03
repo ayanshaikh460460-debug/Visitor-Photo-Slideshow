@@ -2,21 +2,27 @@
 declare(strict_types=1);
 
 /*
- * Update these settings for your local MySQL installation.
- * XAMPP defaults are usually: host=localhost, user=root, password=(blank).
+ * Values can be supplied through the server environment. No .env parser or
+ * third-party package is required. Defaults match a standard XAMPP setup.
+ * The default port here is 3307, matching the supplied local project configuration; change it to 3306 if your XAMPP uses that port.
  */
-$dbHost = 'localhost';
-$dbName = 'visitor_slideshow';
-$dbUser = 'root';
-$dbPass = '';
-
+$dbHost = getenv('DB_HOST') ?: 'localhost';
+$dbPort = getenv('DB_PORT') ?: '3307';
+$dbName = getenv('DB_NAME') ?: 'visitor_slideshow';
+$dbUser = getenv('DB_USER') ?: 'root';
+$dbPass = getenv('DB_PASS') !== false ? getenv('DB_PASS') : '';
 if (session_status() === PHP_SESSION_NONE) {
+    session_set_cookie_params([
+        'httponly' => true,
+        'samesite' => 'Lax',
+        'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+    ]);
     session_start();
 }
 
 try {
     $pdo = new PDO(
-        "mysql:host={$dbHost};port=3307;dbname={$dbName};charset=utf8mb4",
+        "mysql:host={$dbHost};port={$dbPort};dbname={$dbName};charset=utf8mb4",
         $dbUser,
         $dbPass,
         [
@@ -32,6 +38,18 @@ try {
 
 function e(?string $value): string {
     return htmlspecialchars($value ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function text_length(string $value): int {
+    return function_exists('mb_strlen') ? mb_strlen($value, 'UTF-8') : strlen($value);
+}
+
+function text_lower(string $value): string {
+    return function_exists('mb_strtolower') ? mb_strtolower($value, 'UTF-8') : strtolower($value);
+}
+
+function text_substr(string $value, int $start, int $length): string {
+    return function_exists('mb_substr') ? mb_substr($value, $start, $length, 'UTF-8') : substr($value, $start, $length);
 }
 
 function csrf_token(): string {

@@ -30,11 +30,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login | Moments Wall</title>
+    <title>Admin Login | Visitor Photo Slideshow</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="login-body">
-<header class="site-header"><a class="brand" href="index.php"><span class="brand-mark">M</span> Moments Wall</a><nav class="main-nav"><a href="index.php">Home</a><a href="slideshow.php">Slideshow</a><a href="upload.php">Share a Photo</a></nav></header>
+<header class="site-header"><a class="brand" href="index.php"><span class="brand-mark">V</span> Visitor Photo Slideshow</a><nav class="main-nav"><a href="index.php">Home</a><a href="slideshow.php">Slideshow</a><a href="upload.php">Share a Photo</a></nav></header>
 <main class="login-page">
     <div class="login-card">
         <div class="login-symbol">M</div>
